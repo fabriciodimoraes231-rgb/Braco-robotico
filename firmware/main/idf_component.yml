@@ -1,0 +1,3 @@
+## O micro-ROS (branch jazzy) fica clonado em firmware/components/ — veja o README.
+dependencies:
+  idf: ">=5.3"   # driver I2C novo separado em esp_driver_i2c a partir do 5.3

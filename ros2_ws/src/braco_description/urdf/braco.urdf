@@ -1,0 +1,337 @@
+<?xml version="1.0"?>
+<!-- Gerado por cad/gen_urdf.py a partir do CAD. Não edite à mão: rode o script de novo. -->
+<robot name="braco_industrial">
+  <material name="orange"><color rgba="0.95 0.55 0.0 1"/></material>
+  <material name="graphite"><color rgba="0.2 0.21 0.23 1"/></material>
+  <material name="steel"><color rgba="0.64 0.65 0.67 1"/></material>
+  <material name="servo"><color rgba="0.18 0.36 0.85 1"/></material>
+  <material name="horn"><color rgba="0.95 0.95 0.95 1"/></material>
+  <material name="pcb_dark"><color rgba="0.1 0.1 0.12 1"/></material>
+  <material name="pcb_blue"><color rgba="0.12 0.34 0.79 1"/></material>
+  <link name="base_link">
+    <visual name="base">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://braco_description/meshes/base.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="graphite"/>
+    </visual>
+    <visual name="servo1">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://braco_description/meshes/servo1.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="servo"/>
+    </visual>
+    <visual name="cabinet_tray">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://braco_description/meshes/cabinet_tray.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="graphite"/>
+    </visual>
+    <visual name="cabinet_lid">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://braco_description/meshes/cabinet_lid.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="orange"/>
+    </visual>
+    <visual name="esp32">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://braco_description/meshes/esp32.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="pcb_dark"/>
+    </visual>
+    <visual name="pca9685">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://braco_description/meshes/pca9685.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="pcb_blue"/>
+    </visual>
+    <visual name="xl4015">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://braco_description/meshes/xl4015.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="pcb_blue"/>
+    </visual>
+    <visual name="painel">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://braco_description/meshes/painel.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="steel"/>
+    </visual>
+    <inertial>
+      <origin xyz="-0.00297 0.00096 -0.01485" rpy="0 0 0"/>
+      <mass value="0.31220"/>
+      <inertia ixx="5.512e-04" ixy="-1.544e-05" ixz="-2.788e-06" iyy="8.073e-04" iyz="8.542e-06" izz="1.098e-03"/>
+    </inertial>
+  </link>
+  <link name="turntable_link">
+    <visual name="turntable">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://braco_description/meshes/turntable.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="orange"/>
+    </visual>
+    <visual name="servo2">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://braco_description/meshes/servo2.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="servo"/>
+    </visual>
+    <visual name="horn1">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://braco_description/meshes/horn1.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="horn"/>
+    </visual>
+    <visual name="cap_ch_p">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://braco_description/meshes/cap_ch_p.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="graphite"/>
+    </visual>
+    <visual name="cap_ch_n">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://braco_description/meshes/cap_ch_n.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="graphite"/>
+    </visual>
+    <inertial>
+      <origin xyz="-0.00642 -0.00041 0.04113" rpy="0 0 0"/>
+      <mass value="0.05070"/>
+      <inertia ixx="2.429e-05" ixy="-1.575e-07" ixz="2.851e-06" iyy="2.114e-05" iyz="3.756e-07" izz="3.395e-05"/>
+    </inertial>
+  </link>
+  <link name="upper_arm_link">
+    <visual name="link2_A">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://braco_description/meshes/link2_A.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="orange"/>
+    </visual>
+    <visual name="link2_B">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://braco_description/meshes/link2_B.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="orange"/>
+    </visual>
+    <visual name="servo3">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://braco_description/meshes/servo3.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="servo"/>
+    </visual>
+    <visual name="horn2">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://braco_description/meshes/horn2.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="horn"/>
+    </visual>
+    <visual name="cap_L2_p">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://braco_description/meshes/cap_L2_p.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="graphite"/>
+    </visual>
+    <visual name="cap_L2_n">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://braco_description/meshes/cap_L2_n.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="graphite"/>
+    </visual>
+    <visual name="canaleta_L2">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://braco_description/meshes/canaleta_L2.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="graphite"/>
+    </visual>
+    <inertial>
+      <origin xyz="0.03332 -0.00133 0.00000" rpy="0 0 0"/>
+      <mass value="0.03668"/>
+      <inertia ixx="8.713e-06" ixy="1.465e-06" ixz="-4.729e-14" iyy="1.815e-05" iyz="1.037e-12" izz="2.427e-05"/>
+    </inertial>
+  </link>
+  <link name="forearm_link">
+    <visual name="link3_A">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://braco_description/meshes/link3_A.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="orange"/>
+    </visual>
+    <visual name="link3_B">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://braco_description/meshes/link3_B.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="orange"/>
+    </visual>
+    <visual name="servo4">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://braco_description/meshes/servo4.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="servo"/>
+    </visual>
+    <visual name="horn3">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://braco_description/meshes/horn3.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="horn"/>
+    </visual>
+    <visual name="cap_L3_p">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://braco_description/meshes/cap_L3_p.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="graphite"/>
+    </visual>
+    <visual name="cap_L3_n">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://braco_description/meshes/cap_L3_n.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="graphite"/>
+    </visual>
+    <visual name="canaleta_L3">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://braco_description/meshes/canaleta_L3.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="graphite"/>
+    </visual>
+    <inertial>
+      <origin xyz="0.03332 -0.00133 0.00000" rpy="0 0 0"/>
+      <mass value="0.03668"/>
+      <inertia ixx="8.713e-06" ixy="1.465e-06" ixz="-4.729e-14" iyy="1.815e-05" iyz="1.037e-12" izz="2.427e-05"/>
+    </inertial>
+  </link>
+  <link name="wrist_link">
+    <visual name="wrist_A">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://braco_description/meshes/wrist_A.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="orange"/>
+    </visual>
+    <visual name="wrist_B">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://braco_description/meshes/wrist_B.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="orange"/>
+    </visual>
+    <visual name="servo5">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://braco_description/meshes/servo5.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="servo"/>
+    </visual>
+    <visual name="horn4">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://braco_description/meshes/horn4.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="horn"/>
+    </visual>
+    <visual name="cap_L4_p">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://braco_description/meshes/cap_L4_p.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="graphite"/>
+    </visual>
+    <visual name="cap_L4_n">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://braco_description/meshes/cap_L4_n.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="graphite"/>
+    </visual>
+    <visual name="canaleta_punho">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://braco_description/meshes/canaleta_punho.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="graphite"/>
+    </visual>
+    <inertial>
+      <origin xyz="0.02707 0.00085 -0.00355" rpy="0 0 0"/>
+      <mass value="0.03425"/>
+      <inertia ixx="8.542e-06" ixy="8.170e-07" ixz="1.269e-06" iyy="1.233e-05" iyz="-1.040e-07" izz="1.415e-05"/>
+    </inertial>
+  </link>
+  <link name="gripper_link">
+    <visual name="gripper_body">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://braco_description/meshes/gripper_body.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="graphite"/>
+    </visual>
+    <visual name="gripper_cap">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://braco_description/meshes/gripper_cap.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="graphite"/>
+    </visual>
+    <visual name="servo6">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://braco_description/meshes/servo6.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="servo"/>
+    </visual>
+    <visual name="horn5">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://braco_description/meshes/horn5.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="horn"/>
+    </visual>
+    <inertial>
+      <origin xyz="0.07740 0.00000 -0.00454" rpy="0 0 0"/>
+      <mass value="0.03389"/>
+      <inertia ixx="7.100e-06" ixy="-1.120e-20" ixz="-2.269e-07" iyy="9.394e-06" iyz="6.800e-21" izz="6.230e-06"/>
+    </inertial>
+  </link>
+  <link name="finger_a_link">
+    <visual name="jaw_A">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://braco_description/meshes/jaw_A.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="steel"/>
+    </visual>
+    <inertial>
+      <origin xyz="0.11074 0.00018 0.00292" rpy="0 0 0"/>
+      <mass value="0.00457"/>
+      <inertia ixx="5.602e-07" ixy="-1.576e-07" ixz="1.943e-07" iyy="8.892e-07" iyz="1.087e-07" izz="6.697e-07"/>
+    </inertial>
+  </link>
+  <link name="finger_b_link">
+    <visual name="jaw_B">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://braco_description/meshes/jaw_B.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="steel"/>
+    </visual>
+    <inertial>
+      <origin xyz="0.11074 -0.00018 -0.00292" rpy="0 0 0"/>
+      <mass value="0.00457"/>
+      <inertia ixx="5.602e-07" ixy="1.576e-07" ixz="-1.943e-07" iyy="8.892e-07" iyz="1.087e-07" izz="6.697e-07"/>
+    </inertial>
+  </link>
+  <link name="pinion_link">
+    <visual name="pinion">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://braco_description/meshes/pinion.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="steel"/>
+    </visual>
+    <inertial>
+      <origin xyz="0.00264 0.00000 0.00026" rpy="0 0 0"/>
+      <mass value="0.00159"/>
+      <inertia ixx="8.828e-08" ixy="4.117e-24" ixz="7.659e-10" iyy="4.599e-08" iyz="1.384e-24" izz="4.860e-08"/>
+    </inertial>
+  </link>
+  <joint name="base_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="turntable_link"/>
+    <origin xyz="0.00000 0.00000 0.00000" rpy="0.000000 0.000000 0.000000"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.57080" upper="1.57080" effort="0.18" velocity="1.57"/>
+  </joint>
+  <joint name="shoulder_joint" type="revolute">
+    <parent link="turntable_link"/>
+    <child link="upper_arm_link"/>
+    <origin xyz="-0.01400 0.00000 0.05600" rpy="0.000000 -1.570796 0.000000"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-0.87266" upper="0.87266" effort="0.18" velocity="1.05"/>
+  </joint>
+  <joint name="elbow_joint" type="revolute">
+    <parent link="upper_arm_link"/>
+    <child link="forearm_link"/>
+    <origin xyz="0.06000 0.00000 0.00000" rpy="0.000000 0.000000 0.000000"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.57080" upper="1.57080" effort="0.18" velocity="1.31"/>
+  </joint>
+  <joint name="wrist_pitch_joint" type="revolute">
+    <parent link="forearm_link"/>
+    <child link="wrist_link"/>
+    <origin xyz="0.06000 0.00000 0.00000" rpy="0.000000 0.000000 0.000000"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.57080" upper="1.57080" effort="0.18" velocity="1.57"/>
+  </joint>
+  <joint name="wrist_roll_joint" type="revolute">
+    <parent link="wrist_link"/>
+    <child link="gripper_link"/>
+    <origin xyz="0.00000 0.00000 0.00000" rpy="0.000000 0.000000 0.000000"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-1.57080" upper="1.57080" effort="0.18" velocity="2.09"/>
+  </joint>
+  <joint name="gripper_joint" type="prismatic">
+    <parent link="gripper_link"/>
+    <child link="finger_a_link"/>
+    <origin xyz="0.00000 0.00000 0.00000" rpy="0.000000 0.000000 0.000000"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0.00000" upper="0.01500" effort="5.0" velocity="0.02"/>
+  </joint>
+  <joint name="gripper_mimic_joint" type="prismatic">
+    <parent link="gripper_link"/>
+    <child link="finger_b_link"/>
+    <origin xyz="0.00000 0.00000 0.00000" rpy="0.000000 0.000000 0.000000"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-0.01500" upper="0.00000" effort="5.0" velocity="0.02"/>
+    <mimic joint="gripper_joint" multiplier="-1.0" offset="0"/>
+  </joint>
+  <joint name="pinion_joint" type="revolute">
+    <parent link="gripper_link"/>
+    <child link="pinion_link"/>
+    <origin xyz="0.09350 0.00000 0.00000" rpy="0.000000 0.000000 0.000000"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-3.14159" upper="3.14159" effort="0.18" velocity="2.0"/>
+    <mimic joint="gripper_joint" multiplier="-100.0" offset="0"/>
+  </joint>
+</robot>

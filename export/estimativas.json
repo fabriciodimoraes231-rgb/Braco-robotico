@@ -1,0 +1,39 @@
+{
+ "massas_g": {
+  "base": 72.8,
+  "turntable": 38.6,
+  "link2_A": 19.0,
+  "link2_B": 4.6,
+  "link3_A": 19.0,
+  "link3_B": 4.6,
+  "wrist_A": 18.2,
+  "wrist_B": 3.5,
+  "gripper_body": 11.4,
+  "gripper_cap": 12.5,
+  "pinion": 1.6,
+  "jaw_A": 4.6,
+  "jaw_B": 4.6,
+  "cap": 8.5,
+  "cabinet_tray": 123.8,
+  "cabinet_lid": 60.0,
+  "canaleta": 2.0,
+  "canaleta_punho": 0.4
+ },
+ "torque_kgcm": {
+  "ombro_horizontal": 1.92,
+  "ombro_45": 1.38,
+  "cotovelo_horizontal": 1.09
+ },
+ "tombamento_frente": {
+  "massa_total_g": 530,
+  "centro_mm": 28.5,
+  "carga_max_na_garra_g": 185
+ },
+ "tombamento_lado": {
+  "massa_total_g": 530,
+  "centro_mm": 30.8,
+  "carga_max_na_garra_g": 92
+ },
+ "alcance_mm": 228.0,
+ "ombro_ate_ponta_mm": 242.0
+}

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Braço industrial SG90</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Narrow:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: bancada de oficina, direto e técnico, sem enfeite
+   IDEA: a prancha de projeto pregada na bancada — peça grande no centro, cotas e lista de peças ao lado
+   PICTURE: o braço em 3D, girável, com as juntas movidas por sliders como se fossem os servos
+   COLOUR and TYPE: laranja do PLA impresso, azul dos SG90, chão cinza-concreto; Archivo + Archivo Narrow
+   LAYOUT: visor 3D dominante; controles em coluna à direita (embaixo no celular); depois peças e notas */
+:root{color-scheme:light dark;--bg:light-dark(#e9e6e1,#17181a);--panel:light-dark(#f7f5f2,#212226);--ink:light-dark(#1b1b1d,#ecebe8);--mute:light-dark(#5d5a55,#a3a19c);--line:light-dark(#d2cdc6,#34363b);--pla:#f2731a;--servo:#2f5bd9;--warn:light-dark(#a8320f,#ff8a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+h1{font:800 clamp(30px,4.2vw,46px)/1.05 Archivo,sans-serif;margin:0 0 6px;text-wrap:balance}
+h2{font:700 22px/1.2 "Archivo Narrow",sans-serif;margin:0 0 12px}
+.sub{color:var(--mute);margin:0;max-width:70ch}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;max-width:1320px;margin:0 auto}
+.view{position:relative;min-height:min(72vh,640px);background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.view canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.hud{position:absolute;left:12px;bottom:10px;font:500 13px/1.4 "Archivo Narrow",sans-serif;color:var(--mute);pointer-events:none}
+.hud b{color:var(--ink);font-variant-numeric:tabular-nums}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute)}
+.ctl{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.j label{display:flex;justify-content:space-between;font:700 15px/1.2 "Archivo Narrow",sans-serif}
+.j output{font-variant-numeric:tabular-nums;color:var(--pla)}
+input[type=range]{width:100%;height:32px;accent-color:var(--pla)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 14px Archivo,sans-serif;min-height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--pla);outline-offset:2px}
+.tog{display:flex;align-items:center;gap:8px;font-size:15px;min-height:32px}
+.tog input{width:20px;height:20px;accent-color:var(--pla)}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;max-width:1320px;margin:0 auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 13px "Archivo Narrow",sans-serif;color:var(--mute)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.meter{height:12px;background:var(--line);border-radius:6px;overflow:hidden;margin:4px 0 2px}
+.meter span{display:block;height:100%;background:var(--pla)}
+.meter.hot span{background:var(--warn)}
+.note{font-size:15px}.note p{margin:0 0 10px}
+.warn{color:var(--warn);font-weight:600}
+@media(max-width:900px){.stage,.grid2{grid-template-columns:minmax(0,1fr)}.view{min-height:62vh}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band" style="padding-bottom:12px;max-width:1400px;margin:0 auto">
+  <h1>Braço industrial de 5 eixos com garra paralela, versão B</h1>
+  <p class="sub">Corpo facetado laranja, base e garra em grafite, mandíbulas de pinhão e cremalheira, e um gabinete embaixo que guarda o ESP32, o PCA9685 e o conversor de 5 V. Modelo paramétrico em CadQuery sobre a mesma cinemática já checada. Arraste para girar, role para aproximar e use os sliders como se fossem os servos.</p>
+</header>
+
+<section class="band" style="padding-top:0">
+  <div class="stage">
+    <div class="view" id="view">
+      <div class="loading" id="loading">Carregando o modelo…</div>
+      <div class="hud" id="hud"></div>
+    </div>
+    <aside class="ctl" aria-label="Juntas">
+      <div id="joints"></div>
+      <div class="row" id="presets"></div>
+      <label class="tog"><input type="checkbox" id="tXray"> Raio-X (ver servos e placas por dentro)</label>
+      <label class="tog"><input type="checkbox" id="tLid"> Tirar a tampa do gabinete e a base</label>
+      <label class="tog"><input type="checkbox" id="tAnim"> Animar demonstração</label>
+      <div class="legend"><span><i style="background:#f28c00"></i>Laranja</span><span><i style="background:#34363b"></i>Grafite</span><span><i style="background:#a3a6ab"></i>Cinza</span><span><i style="background:var(--servo)"></i>SG90</span><span><i style="background:#1f57c9"></i>Placas</span></div>
+    </aside>
+  </div>
+</section>
+
+<section class="band">
+  <div class="grid2">
+    <div>
+      <h2 id="partsTitle">Peças para imprimir</h2>
+      <table class="stack">
+        <thead><tr><th>Peça</th><th>Função</th><th>Cor</th><th class="n">Qtd</th><th class="n">Massa</th></tr></thead>
+        <tbody id="parts"></tbody>
+      </table>
+    </div>
+    <div class="note">
+      <h2>Torque estimado com o braço esticado</h2>
+      <div id="torque"></div>
+      <p><span class="warn">Com o braço todo esticado na horizontal, o ombro passa um pouco do torque nominal do SG90 (1,8 kg·cm).</span> A carenagem industrial pesa mais que a versão esqueleto. Duas saídas, que podem ser combinadas:</p>
+      <p>1) Trocar só o servo do ombro por um <b>TowerPro MG92B</b>: 22,8 × 12 × 31 mm, engrenagem metálica e 3,1 kg·cm a 5 V. Fica em ~60% do limite, mas o estriado é de 23 dentes e os horns que vêm com ele são outros, então o encaixe do horn da placa B do ombro precisa ser redesenhado. O MG90S não resolve: tem praticamente o mesmo torque do SG90 a 4,8 V.</p>
+      <p>2) Adicionar uma mola de compensação no ombro (dá para desenhar como o “cilindro balanceador” dos robôs industriais), ou trabalhar com o ombro a até ~45° da vertical.</p>
+      <p><b>Eletrônica e cabos.</b> A fonte de 12 V entra pelo plugue P4 do painel traseiro e passa por uma chave e um fusível de 3 A até o XL4015, ajustado em 5 V. Ele alimenta o V+ do PCA9685 e o pino 5V do ESP32. O ESP32 fala com o Raspberry Pi pela rede (micro-ROS por Wi-Fi/UDP); o USB fica acessível atrás só para gravar o firmware. Os cabos dos servos correm em canaletas na lateral dos elos, com folga nas juntas, descem por um canal na torre e entram no gabinete por um furo no piso da base.</p>
+      <p>Folga da garra: o horn do servo 6 precisa ser cortado a 7 mm para caber dentro do pinhão. A garra abre até ~31 mm entre as mandíbulas.</p>
+    </div></div>
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="meshes.js"></script>
+<script>
+{
+const D = window.ARM, C = D.consts;
+const JOINTS = [
+  {id:"q1",name:"Base (giro)",min:-90,max:90,u:"°"},
+  {id:"q2",name:"Ombro",min:-90,max:90,u:"°"},
+  {id:"q3",name:"Cotovelo",min:-90,max:90,u:"°"},
+  {id:"q4",name:"Punho (pitch)",min:-90,max:90,u:"°"},
+  {id:"q5",name:"Punho (roll)",min:-90,max:90,u:"°"},
+  {id:"g",name:"Garra (abertura por dedo)",min:0,max:15,u:" mm"},
+];
+const PRESETS = {"Repouso":[0,0,0,0,0,2],"Alcançar":[30,50,45,-5,0,12],"Pegar na mesa":[-35,62,58,50,90,10],"Recolhido":[0,-25,-70,-75,0,0]};
+let q = [20,35,55,40,0,8];
+const INFO = {
+  base:"Base octogonal com berço do servo 1 e anel de apoio", turntable:"Torre giratória com bochechas e berço do ombro",
+  link2_A:"Braço: caixa facetada, pivô e berço do servo 3", link2_B:"Braço: placa do horn do ombro",
+  link3_A:"Antebraço: igual ao link2_A", link3_B:"Antebraço: igual ao link2_B",
+  wrist_A:"Punho: pivô e carenagem do servo de roll", wrist_B:"Punho: placa do horn",
+  gripper_body:"Corpo da garra: fixa no horn do roll e aloja o servo 6", gripper_cap:"Guia das cremalheiras (tampa do servo 6)",
+  pinion:"Pinhão m1,25 com 16 dentes no horn do servo 6", jaw_A:"Cremalheira + mandíbula de cima", jaw_B:"Cremalheira + mandíbula de baixo",
+  cap:"Tampa decorativa das juntas",
+  cabinet_tray:"Gabinete: bandeja com suportes do ESP32, PCA9685 e XL4015, painel traseiro e ventilação",
+  cabinet_lid:"Gabinete: tampa (faixa laranja) onde a base é parafusada",
+  canaleta:"Canaleta de cabos na lateral do braço e do antebraço", canaleta_punho:"Canaleta curta do punho"
+};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = (n,d=1) => Number(n).toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const names = Object.keys(D.parts);
+const totalG = names.reduce((a,k)=>a+D.est.massas_g[k],0);
+document.getElementById("partsTitle").textContent = `Peças para imprimir: ${names.length} arquivos STL, cerca de ${fmt(totalG,0)} g de filamento`;
+document.getElementById("parts").innerHTML = names.map(k =>
+  `<tr><td><code>${esc(k)}.stl</code></td><td>${esc(INFO[k]||"")}</td><td>${esc(D.parts[k][1])}</td><td class="n">${D.parts[k][0]}</td><td class="n">${fmt(D.est.massas_g[k])} g</td></tr>`).join("");
+const TQ = [["Ombro, braço horizontal",D.est.torque_kgcm.ombro_horizontal],["Ombro, braço a 45°",D.est.torque_kgcm.ombro_45],["Cotovelo, antebraço horizontal",D.est.torque_kgcm.cotovelo_horizontal]];
+document.getElementById("torque").innerHTML = TQ.map(([l,v]) => {
+  const p = v/1.8*100;
+  return `<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;gap:8px"><span>${esc(l)}</span><b style="font-variant-numeric:tabular-nums">${fmt(v,2)} kg·cm</b></div><div class="meter ${p>75?"hot":""}"><span style="width:${Math.min(100,p)}%"></span></div><small style="color:var(--mute)">${fmt(p,0)}% do torque nominal do SG90</small></div>`;
+}).join("");
+
+const jbox = document.getElementById("joints");
+jbox.innerHTML = JOINTS.map((j,i) => `<div class="j"><label for="${j.id}">${esc(j.name)}<output id="${j.id}o">${q[i]}${j.u}</output></label><input type="range" id="${j.id}" min="${j.min}" max="${j.max}" step="1" value="${q[i]}"></div>`).join("");
+document.getElementById("presets").innerHTML = Object.keys(PRESETS).map(k => `<button type="button" data-p="${esc(k)}">${esc(k)}</button>`).join("");
+
+// ---------- three.js ----------
+const view = document.getElementById("view");
+const renderer = new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+view.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(35, 1, 1, 5000);
+camera.up.set(0,0,1);
+camera.position.set(-380,-430,300);
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.target.set(30,0,70); controls.enableDamping = true;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x3a3530, 0.75));
+const sun = new THREE.DirectionalLight(0xffffff, 0.75); sun.position.set(200,-300,500); scene.add(sun);
+const fill = new THREE.DirectionalLight(0xffffff, 0.25); fill.position.set(-300,200,100); scene.add(fill);
+const grid = new THREE.GridHelper(400, 20, 0x8a847c, 0xb9b3ab); grid.rotation.x = Math.PI/2; grid.position.z = -2.6;
+grid.material.transparent = true; grid.material.opacity = .45; scene.add(grid);
+
+const raw = Uint8Array.from(atob(D.b64), c => c.charCodeAt(0)).buffer;
+const MAT = {
+  orange: new THREE.MeshStandardMaterial({color:0xf28c00, roughness:.55, metalness:0}),
+  graphite: new THREE.MeshStandardMaterial({color:0x34363b, roughness:.6, metalness:.05}),
+  steel: new THREE.MeshStandardMaterial({color:0xa3a6ab, roughness:.4, metalness:.25}),
+  servo: new THREE.MeshStandardMaterial({color:0x2f5bd9, roughness:.45, metalness:.05}),
+  horn: new THREE.MeshStandardMaterial({color:0xf4f4f2, roughness:.5}),
+  pcb_dark: new THREE.MeshStandardMaterial({color:0x1b1d22, roughness:.5, metalness:.2}),
+  pcb_blue: new THREE.MeshStandardMaterial({color:0x1f57c9, roughness:.5, metalness:.1}),
+};
+const meshes = D.objects.map(o => {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(raw, o.v[0], o.v[1]*3), 3));
+  g.setIndex(new THREE.BufferAttribute(new Uint32Array(raw, o.t[0], o.t[1]*3), 1));
+  g.computeVertexNormals();
+  const m = new THREE.Mesh(g, MAT[o.kind]);
+  m.matrixAutoUpdate = false; m.userData = o; scene.add(m);
+  const e = new THREE.LineSegments(new THREE.EdgesGeometry(g, 35), new THREE.LineBasicMaterial({color:0x000000, transparent:true, opacity:.18}));
+  m.add(e);
+  return m;
+});
+document.getElementById("loading").remove();
+
+const R = (ax,d) => new THREE.Matrix4()["makeRotation"+ax](d*Math.PI/180);
+const Tr = (x,y,z) => new THREE.Matrix4().makeTranslation(x,y,z);
+const mul = (...ms) => ms.reduce((a,b) => a.clone().multiply(b));
+function frames(q){
+  const [q1,q2,q3,q4,q5,g] = q, F = {};
+  F.base = new THREE.Matrix4();
+  F.T1 = R("Z",q1);
+  F.L2 = mul(F.T1, Tr(C.SX,0,C.ZJ2), R("Y",-90+q2));
+  F.L3 = mul(F.L2, Tr(C.L2,0,0), R("Y",q3));
+  F.L4 = mul(F.L3, Tr(C.L3,0,0), R("Y",q4));
+  F.G  = mul(F.L4, R("X",q5));
+  const gg = C.G0 + Math.max(0, Math.min(C.GMAX - C.G0, g));
+  const th = (gg - C.G0) / C.RP * 180 / Math.PI;
+  F.jA = mul(F.G, Tr(0, gg - C.G0, 0));
+  F.jB = mul(F.G, Tr(0, -(gg - C.G0), 0));
+  F.pin = mul(F.G, Tr(C.PX0, 0, 0), R("X", -th));
+  return F;
+}
+const hud = document.getElementById("hud");
+function update(){
+  const F = frames(q);
+  for (const m of meshes) m.matrix.copy(F[m.userData.parent]);
+  const tip = new THREE.Vector3(C.JAWX1-8,0,0).applyMatrix4(F.G);
+  hud.innerHTML = `Centro da garra: x <b>${fmt(tip.x,0)}</b> · y <b>${fmt(tip.y,0)}</b> · z <b>${fmt(tip.z,0)}</b> mm · alcance <b>${fmt(Math.hypot(tip.x,tip.y),0)}</b> mm`;
+  JOINTS.forEach((j,i) => { document.getElementById(j.id).value = q[i]; document.getElementById(j.id+"o").textContent = Math.round(q[i])+j.u; });
+}
+function resize(){
+  const w = view.clientWidth, h = view.clientHeight;
+  renderer.setSize(w,h,false); camera.aspect = w/h; camera.updateProjectionMatrix();
+}
+const ro = new ResizeObserver(resize); ro.observe(view);
+
+JOINTS.forEach((j,i) => document.getElementById(j.id).addEventListener("input", e => { q[i] = +e.target.value; stopAnim(); update(); }));
+const tXray = document.getElementById("tXray");
+const tLid = document.getElementById("tLid");
+tLid.addEventListener("change", () => meshes.forEach(m => { if (["cabinet_lid","base","turntable"].includes(m.userData.name)) m.visible = !tLid.checked; }));
+tXray.addEventListener("change", () => { for (const k of ["orange","graphite","steel"]) { MAT[k].transparent = tXray.checked; MAT[k].opacity = tXray.checked ? .28 : 1; MAT[k].depthWrite = !tXray.checked; MAT[k].needsUpdate = true; } });
+
+let tween = null;
+function go(target){
+  const from = q.slice(), t0 = performance.now(), dur = matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : 900;
+  tween = now => { const k = Math.min(1,(now-t0)/dur), e = k<.5?2*k*k:1-(-2*k+2)**2/2; q = from.map((v,i)=>v+(target[i]-v)*e); update(); if (k>=1) tween = null; };
+}
+document.getElementById("presets").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return; stopAnim(); go(PRESETS[b.dataset.p]);
+});
+const tAnim = document.getElementById("tAnim"); let animT0 = 0;
+function stopAnim(){ if (tAnim.checked){ tAnim.checked = false; } }
+tAnim.addEventListener("change", () => { animT0 = performance.now(); });
+
+function loop(now){
+  if (tween) tween(now);
+  else if (tAnim.checked){
+    const t = (now-animT0)/1000;
+    q = [50*Math.sin(t*.45), 35+30*Math.sin(t*.7), 50+30*Math.sin(t*.9+1), 20*Math.sin(t*1.1), 80*Math.sin(t*.6), 7.5+7.5*Math.sin(t*1.6)];
+    update();
+  }
+  controls.update(); renderer.render(scene,camera); requestAnimationFrame(loop);
+}
+resize(); update(); requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
